@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 — Kuala Lumpur Skyline &amp; Fireworks</title>
+  <meta name="description" content="Celebrating Happy New Year 2027 with live animated fireworks over the Kuala Lumpur skyline — KLCC Twin Towers, Merdeka 118, KL Tower &amp; Exchange 106. From Pah CH and Jessie Yip." />
+
+  <!-- Open Graph & Social Link Preview Thumbnail -->
+  <meta property="og:title" content="Happy New Year 2027 — Kuala Lumpur Fireworks" />
+  <meta property="og:description" content="Wishing you a Happy New Year 2027! Live animated fireworks over KLCC, Merdeka 118 &amp; KL Tower. From Pah CH and Jessie Yip." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pahch21.github.io/kl-new-year-2027/" />
+  <meta property="og:image" content="https://pahch21.github.io/kl-new-year-2027/og-thumbnail.jpg" />
+  <meta property="og:image:secure_url" content="https://pahch21.github.io/kl-new-year-2027/og-thumbnail.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kuala Lumpur skyline featuring KLCC, Merdeka 118, KL Tower and Exchange 106 with New Year 2027 fireworks" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Happy New Year 2027 — Kuala Lumpur Fireworks" />
+  <meta name="twitter:description" content="Wishing you a Happy New Year 2027! Live animated fireworks over KLCC, Merdeka 118 &amp; KL Tower. From Pah CH and Jessie Yip." />
+  <meta name="twitter:image" content="https://pahch21.github.io/kl-new-year-2027/og-thumbnail.jpg" />
+
+  <meta name="theme-color" content="#050b18" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050b18'/%3E%3Cpath d='M16 4l2.4 7.6L26 14l-7.6 2.4L16 24l-2.4-7.6L6 14l7.6-2.4z' fill='%23f5cc74'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-night: #040914;
+      --ivory: #faf6ec;
+      --ivory-soft: rgba(250, 246, 236, 0.84);
+      --ivory-muted: rgba(250, 246, 236, 0.56);
+      --gold: #f5cc74;
+      --gold-border: rgba(245, 204, 116, 0.24);
+      --glass-bg: rgba(7, 15, 32, 0.58);
+      --glass-hover: rgba(16, 30, 60, 0.78);
+      --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-night);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      z-index: 1;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 45%, transparent 45%, rgba(2, 6, 16, 0.56) 100%),
+        linear-gradient(to bottom, rgba(3, 7, 18, 0.52) 0%, transparent 18%, transparent 80%, rgba(2, 6, 14, 0.72) 100%);
+    }
+
+    /* Top Greeting */
+    .greeting-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: max(20px, env(safe-area-inset-top, 20px)) 20px 10px;
+      animation: fadeDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: clamp(10px, 1.3vw, 11.5px);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      opacity: 0.94;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5.4vw, 4rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+      text-shadow:
+        0 2px 26px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(245, 204, 116, 0.22);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      opacity: 0.78;
+    }
+
+    .ornament-rule span {
+      display: block;
+      width: clamp(36px, 6.5vw, 72px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornament-rule svg {
+      width: 10px;
+      height: 10px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Bottom Signature & Controls */
+    .greeting-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 18px max(18px, env(safe-area-inset-bottom, 18px));
+      gap: 11px;
+      animation: fadeUp 1s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .controls-bar {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ivory-soft);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--glass-hover);
+      color: var(--ivory);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn.is-active {
+      background: rgba(245, 204, 116, 0.18);
+      color: var(--gold);
+    }
+
+    .ctrl-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(245, 204, 116, 0.18);
+      flex-shrink: 0;
+    }
+
+    .signature-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .signature-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 2.4vw, 1.52rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92);
+    }
+
+    .signature-line .from-word {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ivory-muted);
+      transition: opacity 0.6s ease;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .hint-text.is-hidden {
+      opacity: 0;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .greeting-header {
+        padding-top: max(16px, env(safe-area-inset-top, 16px));
+      }
+      .ornament-rule {
+        margin-top: 7px;
+      }
+      .greeting-footer {
+        gap: 8px;
+        padding-bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      }
+      .ctrl-btn {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      .ctrl-btn .btn-label {
+        display: none;
+      }
+      .ctrl-btn.keep-label .btn-label {
+        display: inline;
+      }
+    }
+
+    @media (max-height: 620px) {
+      .ornament-rule, .hint-text {
+        display: none;
+      }
+      .greeting-header {
+        padding-top: 10px;
+      }
+      .greeting-footer {
+        padding-bottom: 10px;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-label="Animated Kuala Lumpur skyline with Petronas Twin Towers (KLCC), Merdeka 118, KL Tower, Exchange 106, and 2027 New Year fireworks"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="greeting-header" id="greeting-header">
+    <p class="eyebrow">Kuala Lumpur &middot; New Year&rsquo;s Eve</p>
+    <h1 class="main-title">Happy New Year 2027</h1>
+    <div class="ornament-rule" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 16 16"><path d="M8 0 L9.8 6.2 L16 8 L9.8 9.8 L8 16 L6.2 9.8 L0 8 L6.2 6.2 Z"/></svg>
+      <span></span>
+    </div>
+  </header>
+
+  <footer class="greeting-footer" id="greeting-footer">
+    <nav class="controls-bar" aria-label="Fireworks controls">
+      <button type="button" class="ctrl-btn keep-label" id="btn-finale" title="Launch 2027 Grand Finale">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        <span class="btn-label">2027 Finale</span>
+      </button>
+      <span class="ctrl-divider" aria-hidden="true"></span>
+      <button type="button" class="ctrl-btn is-active" id="btn-labels" title="Toggle skyline landmark labels" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l5-4v18"/><path d="M14 21V9l5-3v15"/></svg>
+        <span class="btn-label">Landmarks</span>
+      </button>
+      <span class="ctrl-divider" aria-hidden="true"></span>
+      <button type="button" class="ctrl-btn" id="btn-auto" title="Pause or resume automatic fireworks" aria-pressed="false">
+        <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span class="btn-label" id="auto-label">Pause</span>
+      </button>
+      <span class="ctrl-divider" aria-hidden="true"></span>
+      <button type="button" class="ctrl-btn" id="btn-sound" title="Toggle firework sound effects" aria-pressed="false">
+        <svg id="icon-snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg id="icon-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span class="btn-label" id="sound-label">Sound</span>
+      </button>
+    </nav>
+
+    <div class="signature-block">
+      <p class="signature-line"><span class="from-word">From</span> Pah CH and Jessie Yip</p>
+      <p class="hint-text" id="hint-text">Tap anywhere in the sky to launch fireworks</p>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    const hintEl = document.getElementById('hint-text');
+
+    // Offscreen skyline cache so static tower geometry renders at 60fps
+    const skylineCanvas = document.createElement('canvas');
+    const sCtx = skylineCanvas.getContext('2d');
+
+    let W = 1280;
+    let H = 720;
+    let dpr = 1;
+    let horizonY = 560; // waterline Y
+
+    // Deterministic PRNG for consistent skyline window patterns
+    let seed = 20270101;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    // Scene state
+    let showLabels = true;
+    let autoFireworks = true;
+    let soundEnabled = false;
+    let hintHidden = false;
+    let elapsed = 0;
+    let autoTimer = 0.25;
+    let skyFlash = { r: 255, g: 215, b: 130, alpha: 0 };
+
+    // Animated entities
+    const stars = [];
+    const beacons = [];
+    const landmarks = [];
+    const rockets = [];
+    const particles = [];
+    const floating2027 = [];
+
+    for (let i = 0; i < 150; i++) {
+      stars.push({
+        nx: rand(),
+        ny: rand() * 0.68,
+        r: 0.45 + rand() * 1.35,
+        alpha: 0.2 + rand() * 0.68,
+        phase: rand() * Math.PI * 2,
+        speed: 0.5 + rand() * 1.8
+      });
+    }
+
+    // Firework color palettes
+    const FW_PALETTES = [
+      ['#ffe58f', '#f5b942', '#fff7d6'], // Imperial Gold
+      ['#7de2ff', '#2ea8ff', '#e0f8ff'], // Electric Cyan
+      ['#ff7a8a', '#ff3b5c', '#ffd6dc'], // Crimson Rose
+      ['#6ef7b2', '#1dd683', '#d9ffec'], // Emerald Jade
+      ['#f7b8ff', '#c76eff', '#fff0ff'], // Orchid Violet
+      ['#ffae66', '#ff6e38', '#ffe8cf'], // Tangerine Spark
+      ['#ffffff', '#d8e9ff', '#ffe29c']  // Silver & Gold
+    ];
+
+    // --- Web Audio Synthesized Firework Sound Effects ---
+    let audioCtx = null;
+    let noiseBuffer = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      if (!noiseBuffer && audioCtx) {
+        const len = audioCtx.sampleRate * 1.6;
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      return audioCtx;
+    }
+
+    function playLaunchSound() {
+      if (!soundEnabled) return;
+      const ac = initAudio();
+      if (!ac || ac.state !== 'running') return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(240 + Math.random() * 90, now);
+      osc.frequency.exponentialRampToValueAtTime(760 + Math.random() * 220, now + 0.45);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+
+    function playBurstSound(isGrand) {
+      if (!soundEnabled) return;
+      const ac = initAudio();
+      if (!ac || ac.state !== 'running' || !noiseBuffer) return;
+      const now = ac.currentTime;
+
+      // Deep warm boom
+      const boom = ac.createOscillator();
+      const bGain = ac.createGain();
+      boom.type = 'triangle';
+      boom.frequency.setValueAtTime(isGrand ? 115 : 135, now);
+      boom.frequency.exponentialRampToValueAtTime(34, now + (isGrand ? 0.55 : 0.36));
+      bGain.gain.setValueAtTime(isGrand ? 0.16 : 0.1, now);
+      bGain.gain.exponentialRampToValueAtTime(0.0001, now + (isGrand ? 0.6 : 0.4));
+      boom.connect(bGain);
+      bGain.connect(ac.destination);
+      boom.start(now);
+      boom.stop(now + 0.65);
+
+      // Filtered crackle burst
+      const src = ac.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = ac.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(isGrand ? 1200 : 1600, now);
+      filter.Q.value = 0.8;
+      const nGain = ac.createGain();
+      nGain.gain.setValueAtTime(isGrand ? 0.14 : 0.08, now);
+      nGain.gain.exponentialRampToValueAtTime(0.0001, now + (isGrand ? 1.1 : 0.72));
+      src.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ac.destination);
+      src.start(now);
+      src.stop(now + 1.15);
+    }
+
+    // --- Build Offscreen KL Skyline Cache ---
+    function buildSkyline() {
+      skylineCanvas.width = Math.round(W * dpr);
+      skylineCanvas.height = Math.round(H * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sCtx.clearRect(0, 0, W, H);
+
+      beacons.length = 0;
+      landmarks.length = 0;
+
+      // Responsive scale factor so all iconic towers fit desktop & mobile cleanly
+      const spanW = Math.min(W, 1380);
+      const centerX = W * 0.5;
+      const availSky = Math.max(220, horizonY - Math.min(130, H * 0.22));
+      const unitH = Math.min(availSky * 0.92, Math.max(250, W * 0.56));
+
+      // Helper for window grids on background buildings
+      function drawBgTower(x, w, h, bodyCol, winCol, style) {
+        const topY = horizonY - h;
+        const grad = sCtx.createLinearGradient(x, topY, x + w, horizonY);
+        grad.addColorStop(0, bodyCol[0]);
+        grad.addColorStop(1, bodyCol[1]);
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(x, topY, w, h);
+
+        // Subtle roof trim
+        sCtx.fillStyle = 'rgba(255,255,255,0.09)';
+        sCtx.fillRect(x, topY, w, 2);
+
+        // Illuminated office/apartment windows
+        const cols = Math.max(2, Math.floor((w - 8) / 6));
+        const rows = Math.max(4, Math.floor((h - 14) / 7));
+        const padX = (w - cols * 6 + 2) * 0.5;
+        for (let r = 0; r < rows; r++) {
+          const rowLit = style === 'band' && (r % 5 === 0) ? 0.8 : 0.36;
+          for (let c = 0; c < cols; c++) {
+            if (rand() < rowLit) {
+              sCtx.fillStyle = winCol;
+              sCtx.globalAlpha = 0.28 + rand() * 0.55;
+              sCtx.fillRect(x + padX + c * 6, topY + 8 + r * 7, 3.2, 3.6);
+            }
+          }
+        }
+        sCtx.globalAlpha = 1;
+      }
+
+      // Reset seed for deterministic skyline
+      seed = 20270101;
+
+      // 1. Far-horizon silhouette layer for depth
+      const farCount = Math.max(18, Math.round(W / 46));
+      for (let i = 0; i < farCount; i++) {
+        const fw = 28 + rand() * 44;
+        const fx = (i / farCount) * W - 12 + (rand() - 0.5) * 18;
+        const fh = unitH * (0.14 + rand() * 0.24);
+        sCtx.fillStyle = '#081226';
+        sCtx.fillRect(fx, horizonY - fh, fw, fh);
+        // Scattered warm distant lights
+        for (let w = 0; w < 10; w++) {
+          if (rand() < 0.55) {
+            sCtx.fillStyle = 'rgba(255, 218, 150, 0.25)';
+            sCtx.fillRect(fx + 5 + rand() * (fw - 10), horizonY - fh + 8 + rand() * (fh - 14), 2, 2);
+          }
+        }
+      }
+
+      // 2. Supporting mid-ground KL skyscrapers (Public Bank, Maxis, Menara Ilham, etc.)
+      const sideTowers = [
+        { rx: -0.44, w: 0.055, h: 0.38, c: ['#0d1a33', '#070f20'], wc: '#ffd894', st: 'grid' },
+        { rx: -0.36, w: 0.048, h: 0.45, c: ['#10203d', '#091326'], wc: '#9ad8ff', st: 'band' },
+        { rx: -0.29, w: 0.040, h: 0.34, c: ['#0c182f', '#070e1c'], wc: '#ffe2a8', st: 'grid' },
+        { rx: -0.09, w: 0.042, h: 0.43, c: ['#112340', '#091529'], wc: '#b8e4ff', st: 'band' },
+        { rx: 0.08, w: 0.045, h: 0.39, c: ['#0e1d38', '#081124'], wc: '#ffd89a', st: 'grid' },
+        { rx: 0.28, w: 0.044, h: 0.42, c: ['#0e213d', '#081326'], wc: '#a6e0ff', st: 'band' },
+        { rx: 0.43, w: 0.052, h: 0.36, c: ['#0c1a33', '#060f1f'], wc: '#ffdf9e', st: 'grid' }
+      ];
+      for (const t of sideTowers) {
+        const bx = centerX + t.rx * spanW - (t.w * spanW) * 0.5;
+        const bw = Math.max(22, t.w * spanW);
+        if (bx + bw < -10 || bx > W + 10) continue;
+        drawBgTower(bx, bw, unitH * t.h, t.c, t.wc, t.st);
+      }
+
+      // 3. PETRONAS TWIN TOWERS (KLCC) — Left-Center Landmark
+      const klccCenterX = centerX - spanW * 0.20;
+      const klccH = unitH * 0.86;
+      const towerGap = Math.max(24, spanW * 0.048);
+      const towerW = Math.max(22, spanW * 0.042);
+
+      function drawSinglePetronas(tx, heightPx) {
+        const baseY = horizonY;
+        const grad = sCtx.createLinearGradient(tx - towerW * 0.5, baseY - heightPx, tx + towerW * 0.5, baseY);
+        grad.addColorStop(0, '#c8e4fa');
+        grad.addColorStop(0.28, '#4a7099');
+        grad.addColorStop(0.7, '#1b3152');
+        grad.addColorStop(1, '#0d192e');
+
+        // 5 stepped cylindrical/islamic-star tiers
+        const tiers = [
+          { y0: 0.0, y1: 0.54, w: 1.0 },
+          { y0: 0.54, y1: 0.67, w: 0.82 },
+          { y0: 0.67, y1: 0.77, w: 0.64 },
+          { y0: 0.77, y1: 0.84, w: 0.45 },
+          { y0: 0.84, y1: 0.89, w: 0.27 }
+        ];
+
+        for (const tier of tiers) {
+          const tw = towerW * tier.w;
+          const yBot = baseY - heightPx * tier.y0;
+          const yTop = baseY - heightPx * tier.y1;
+          sCtx.fillStyle = grad;
+          sCtx.fillRect(tx - tw * 0.5, yTop, tw, yBot - yTop);
+
+          // Bright horizontal floor bands (iconic Petronas steel & glass shimmer)
+          const stepY = Math.max(4, heightPx * 0.015);
+          for (let y = yTop + 3; y < yBot - 2; y += stepY) {
+            sCtx.fillStyle = 'rgba(210, 240, 255, 0.24)';
+            sCtx.fillRect(tx - tw * 0.46, y, tw * 0.92, 1.3);
+          }
+
+          // Vertical central rib highlight
+          sCtx.fillStyle = 'rgba(235, 248, 255, 0.22)';
+          sCtx.fillRect(tx - 1, yTop, 2, yBot - yTop);
+        }
+
+        // Pinnacle spire
+        const spireBaseY = baseY - heightPx * 0.89;
+        const spireTopY = baseY - heightPx;
+        sCtx.strokeStyle = '#e6f5ff';
+        sCtx.lineWidth = 2.2;
+        sCtx.beginPath();
+        sCtx.moveTo(tx, spireBaseY);
+        sCtx.lineTo(tx, spireTopY);
+        sCtx.stroke();
+
+        // Subtle spire glow
+        const spG = sCtx.createRadialGradient(tx, spireTopY, 1, tx, spireTopY, 16);
+        spG.addColorStop(0, 'rgba(255, 255, 255, 0.75)');
+        spG.addColorStop(1, 'rgba(180, 230, 255, 0)');
+        sCtx.fillStyle = spG;
+        sCtx.beginPath();
+        sCtx.arc(tx, spireTopY, 16, 0, Math.PI * 2);
+        sCtx.fill();
+
+        beacons.push({ x: tx, y: spireTopY, phase: rand() * Math.PI * 2, color: '#ff4b5c' });
+      }
+
+      const klccLeftX = klccCenterX - towerGap * 0.5;
+      const klccRightX = klccCenterX + towerGap * 0.5;
+
+      // Suria KLCC podium base
+      sCtx.fillStyle = '#142442';
+      sCtx.fillRect(klccLeftX - towerW * 0.8, horizonY - klccH * 0.08, towerGap + towerW * 1.6, klccH * 0.08);
+      sCtx.fillStyle = 'rgba(255, 224, 150, 0.5)';
+      sCtx.fillRect(klccLeftX - towerW * 0.75, horizonY - klccH * 0.055, towerGap + towerW * 1.5, 2.5);
+
+      drawSinglePetronas(klccLeftX, klccH);
+      drawSinglePetronas(klccRightX, klccH);
+
+      // Iconic Double-Deck Skybridge connecting Tower 1 & Tower 2
+      const bridgeY = horizonY - klccH * 0.43;
+      sCtx.fillStyle = '#b8ddf8';
+      sCtx.fillRect(klccLeftX + towerW * 0.35, bridgeY, towerGap - towerW * 0.7, Math.max(4, klccH * 0.022));
+      sCtx.strokeStyle = 'rgba(215, 240, 255, 0.65)';
+      sCtx.lineWidth = 1.3;
+      sCtx.beginPath();
+      sCtx.moveTo(klccLeftX + towerW * 0.4, bridgeY + klccH * 0.045);
+      sCtx.lineTo(klccCenterX, bridgeY + klccH * 0.018);
+      sCtx.lineTo(klccRightX - towerW * 0.4, bridgeY + klccH * 0.045);
+      sCtx.stroke();
+
+      landmarks.push({ name: 'KLCC Twin Towers', x: klccCenterX, y: horizonY - klccH - 14 });
+
+      // 4. KL TOWER (MENARA KL) — Center-Left Landmark
+      const klTowerX = centerX - spanW * 0.02;
+      const klTowerH = unitH * 0.76;
+      const shaftBaseW = Math.max(11, spanW * 0.018);
+      const shaftTopW = Math.max(6, spanW * 0.0085);
+      const podY = horizonY - klTowerH * 0.70;
+
+      // Hill / forest base (Bukit Nanas)
+      const hillG = sCtx.createRadialGradient(klTowerX, horizonY, 5, klTowerX, horizonY, spanW * 0.09);
+      hillG.addColorStop(0, '#0c1c2c');
+      hillG.addColorStop(1, 'rgba(8,18,34,0)');
+      sCtx.fillStyle = hillG;
+      sCtx.beginPath();
+      sCtx.ellipse(klTowerX, horizonY, spanW * 0.09, klTowerH * 0.09, 0, Math.PI, Math.PI * 2);
+      sCtx.fill();
+
+      // Tapered shaft
+      const shaftG = sCtx.createLinearGradient(klTowerX - shaftBaseW, podY, klTowerX + shaftBaseW, horizonY);
+      shaftG.addColorStop(0, '#6a89ab');
+      shaftG.addColorStop(0.5, '#2b4568');
+      shaftG.addColorStop(1, '#101d34');
+      sCtx.fillStyle = shaftG;
+      sCtx.beginPath();
+      sCtx.moveTo(klTowerX - shaftBaseW * 0.5, horizonY);
+      sCtx.lineTo(klTowerX - shaftTopW * 0.5, podY);
+      sCtx.lineTo(klTowerX + shaftTopW * 0.5, podY);
+      sCtx.lineTo(klTowerX + shaftBaseW * 0.5, horizonY);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // Observation deck & revolving restaurant pod
+      const podW = Math.max(24, spanW * 0.036);
+      const podH = Math.max(14, klTowerH * 0.085);
+      const podGrad = sCtx.createLinearGradient(klTowerX - podW * 0.5, podY - podH, klTowerX + podW * 0.5, podY);
+      podGrad.addColorStop(0, '#8ec2ec');
+      podGrad.addColorStop(0.5, '#3b648f');
+      podGrad.addColorStop(1, '#1b3150');
+      sCtx.fillStyle = podGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(klTowerX - shaftTopW * 0.7, podY);
+      sCtx.lineTo(klTowerX - podW * 0.5, podY - podH * 0.45);
+      sCtx.lineTo(klTowerX - podW * 0.42, podY - podH * 0.85);
+      sCtx.lineTo(klTowerX + podW * 0.42, podY - podH * 0.85);
+      sCtx.lineTo(klTowerX + podW * 0.5, podY - podH * 0.45);
+      sCtx.lineTo(klTowerX + shaftTopW * 0.7, podY);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // Glowing gold/cyan ring around observation pod
+      sCtx.fillStyle = '#ffe29c';
+      sCtx.fillRect(klTowerX - podW * 0.46, podY - podH * 0.62, podW * 0.92, 2.2);
+      sCtx.fillStyle = 'rgba(130, 224, 255, 0.75)';
+      sCtx.fillRect(klTowerX - podW * 0.42, podY - podH * 0.42, podW * 0.84, 1.5);
+
+      // Antenna mast
+      const mastTopY = horizonY - klTowerH;
+      sCtx.strokeStyle = '#d4ecff';
+      sCtx.lineWidth = 1.8;
+      sCtx.beginPath();
+      sCtx.moveTo(klTowerX, podY - podH * 0.85);
+      sCtx.lineTo(klTowerX, mastTopY);
+      sCtx.stroke();
+      beacons.push({ x: klTowerX, y: mastTopY, phase: 1.4, color: '#ff4b5c' });
+      landmarks.push({ name: 'KL Tower', x: klTowerX, y: mastTopY - 14 });
+
+      // 5. MERDEKA 118 — Tallest Spire Center-Right Landmark
+      const m118X = centerX + spanW * 0.17;
+      const m118H = unitH * 1.03; // Tallest silhouette in KL!
+      const m118W = Math.max(30, spanW * 0.056);
+      const bodyTopY = horizonY - m118H * 0.76;
+      const spireTop118 = horizonY - m118H;
+
+      const mGrad = sCtx.createLinearGradient(m118X - m118W * 0.5, bodyTopY, m118X + m118W * 0.5, horizonY);
+      mGrad.addColorStop(0, '#78b4e6');
+      mGrad.addColorStop(0.35, '#2b527c');
+      mGrad.addColorStop(0.8, '#132645');
+      mGrad.addColorStop(1, '#091326');
+
+      // Iconic faceted tapering profile with asymmetric diagonal crown
+      sCtx.fillStyle = mGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(m118X - m118W * 0.54, horizonY);
+      sCtx.lineTo(m118X - m118W * 0.36, bodyTopY + m118H * 0.06);
+      sCtx.lineTo(m118X + m118W * 0.24, bodyTopY);
+      sCtx.lineTo(m118X + m118W * 0.48, horizonY);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // Faceted crystalline diamond lattice lines across Merdeka 118
+      sCtx.strokeStyle = 'rgba(176, 226, 255, 0.36)';
+      sCtx.lineWidth = 1;
+      const facets = 7;
+      for (let i = 0; i < facets; i++) {
+        const f0 = i / facets;
+        const f1 = (i + 1) / facets;
+        const y0 = horizonY - (horizonY - bodyTopY) * f0;
+        const y1 = horizonY - (horizonY - bodyTopY) * f1;
+        const w0 = m118W * (0.52 - f0 * 0.20);
+        const w1 = m118W * (0.52 - f1 * 0.20);
+        sCtx.beginPath();
+        sCtx.moveTo(m118X - w0, y0);
+        sCtx.lineTo(m118X + w1, y1);
+        sCtx.moveTo(m118X + w0, y0);
+        sCtx.lineTo(m118X - w1, y1);
+        sCtx.stroke();
+      }
+
+      // Vertical glowing edge accent
+      sCtx.strokeStyle = 'rgba(215, 244, 255, 0.58)';
+      sCtx.lineWidth = 1.4;
+      sCtx.beginPath();
+      sCtx.moveTo(m118X + m118W * 0.04, horizonY);
+      sCtx.lineTo(m118X + m118W * 0.16, bodyTopY);
+      sCtx.stroke();
+
+      // Asymmetric sky-piercing spire
+      const spireBaseX = m118X + m118W * 0.14;
+      sCtx.strokeStyle = '#eef8ff';
+      sCtx.lineWidth = 2.6;
+      sCtx.beginPath();
+      sCtx.moveTo(spireBaseX, bodyTopY + 4);
+      sCtx.lineTo(spireBaseX + 2, spireTop118);
+      sCtx.stroke();
+
+      const mSpG = sCtx.createRadialGradient(spireBaseX + 2, spireTop118, 1, spireBaseX + 2, spireTop118, 20);
+      mSpG.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
+      mSpG.addColorStop(1, 'rgba(150, 220, 255, 0)');
+      sCtx.fillStyle = mSpG;
+      sCtx.beginPath();
+      sCtx.arc(spireBaseX + 2, spireTop118, 20, 0, Math.PI * 2);
+      sCtx.fill();
+
+      beacons.push({ x: spireBaseX + 2, y: spireTop118, phase: 2.7, color: '#ff4b5c' });
+      landmarks.push({ name: 'Merdeka 118', x: spireBaseX + 2, y: spireTop118 - 14 });
+
+      // 6. THE EXCHANGE 106 (TRX) — Far-Right Landmark with Illuminated Crown
+      const trxX = centerX + spanW * 0.35;
+      const trxH = unitH * 0.78;
+      const trxW = Math.max(24, spanW * 0.048);
+      const crownH = trxH * 0.14;
+      const crownTopY = horizonY - trxH;
+      const shaftTopTrx = crownTopY + crownH;
+
+      const trxG = sCtx.createLinearGradient(trxX - trxW * 0.5, shaftTopTrx, trxX + trxW * 0.5, horizonY);
+      trxG.addColorStop(0, '#3a6696');
+      trxG.addColorStop(0.5, '#193254');
+      trxG.addColorStop(1, '#0b162b');
+      sCtx.fillStyle = trxG;
+      sCtx.fillRect(trxX - trxW * 0.5, shaftTopTrx, trxW, horizonY - shaftTopTrx);
+
+      // Vertical curtain wall mullions
+      sCtx.strokeStyle = 'rgba(164, 218, 255, 0.22)';
+      sCtx.lineWidth = 1;
+      for (let i = -2; i <= 2; i++) {
+        const vx = trxX + (i / 3) * trxW * 0.45;
+        sCtx.beginPath();
+        sCtx.moveTo(vx, shaftTopTrx);
+        sCtx.lineTo(vx, horizonY);
+        sCtx.stroke();
+      }
+
+      // Glowing stepped glass lantern crown
+      const crG = sCtx.createLinearGradient(trxX, crownTopY, trxX, shaftTopTrx);
+      crG.addColorStop(0, '#fff2c4');
+      crG.addColorStop(0.55, '#9ad8ff');
+      crG.addColorStop(1, '#3d72a6');
+      sCtx.fillStyle = crG;
+      sCtx.beginPath();
+      sCtx.moveTo(trxX - trxW * 0.46, shaftTopTrx);
+      sCtx.lineTo(trxX - trxW * 0.30, crownTopY);
+      sCtx.lineTo(trxX + trxW * 0.30, crownTopY);
+      sCtx.lineTo(trxX + trxW * 0.46, shaftTopTrx);
+      sCtx.closePath();
+      sCtx.fill();
+
+      beacons.push({ x: trxX, y: crownTopY, phase: 4.1, color: '#ffe082' });
+      landmarks.push({ name: 'Exchange 106', x: trxX, y: crownTopY - 14 });
+    }
+
+    // --- Firework Spawners & Physics ---
+    function launchRocket(targetX, targetY, opts) {
+      const o = opts || {};
+      const startX = targetX + (Math.random() - 0.5) * (W * 0.08);
+      const startY = horizonY - 8;
+      const clampedY = Math.max(H * 0.14, Math.min(horizonY - H * 0.18, targetY));
+      const pal = o.palette || FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+      const types = ['chrysanthemum', 'willow', 'ring', 'brocade', 'dahlia'];
+      const type = o.type || types[Math.floor(Math.random() * types.length)];
+      const travelTime = 0.58 + Math.random() * 0.28;
+      const gravity = 280;
+
+      const vx = (targetX - startX) / travelTime;
+      const vy = (clampedY - startY - 0.5 * gravity * travelTime * travelTime) / travelTime;
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx,
+        vy,
+        gravity,
+        age: 0,
+        fuse: travelTime,
+        pal,
+        type,
+        isGrand: !!o.isGrand,
+        show2027: !!o.show2027,
+        trail: []
+      });
+
+      playLaunchSound();
+    }
+
+    function explodeRocket(r) {
+      const count = r.isGrand ? 120 : (r.type === 'ring' ? 70 : 88);
+      const baseSpeed = (r.isGrand ? 235 : 175) * Math.min(1.15, Math.max(0.75, W / 1000));
+      const pal = r.pal;
+
+      // Trigger atmospheric sky flash
+      skyFlash.alpha = Math.min(0.24, skyFlash.alpha + (r.isGrand ? 0.16 : 0.09));
+      const hex = pal[0].replace('#', '');
+      skyFlash.r = parseInt(hex.slice(0, 2), 16) || 255;
+      skyFlash.g = parseInt(hex.slice(2, 4), 16) || 215;
+      skyFlash.b = parseInt(hex.slice(4, 6), 16) || 130;
+
+      playBurstSound(r.isGrand);
+
+      if (r.show2027) {
+        floating2027.push({
+          x: r.x,
+          y: r.y,
+          life: 1.0,
+          decay: 0.42
+        });
+      }
+
+      for (let i = 0; i < count; i++) {
+        let angle, speed;
+        if (r.type === 'ring') {
+          angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.04;
+          speed = baseSpeed * (0.94 + Math.random() * 0.1);
+        } else if (r.type === 'dahlia') {
+          const arm = i % 12;
+          angle = (arm / 12) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+          speed = baseSpeed * (0.35 + Math.random() * 0.72);
+        } else {
+          angle = Math.random() * Math.PI * 2;
+          const shell = r.type === 'willow' ? (0.45 + Math.random() * 0.6) : (0.28 + Math.pow(Math.random(), 0.55) * 0.8);
+          speed = baseSpeed * shell;
+        }
+
+        const color = pal[i % pal.length];
+        particles.push({
+          x: r.x,
+          y: r.y,
+          px: r.x,
+          py: r.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: r.type === 'willow' ? 145 : 108,
+          drag: r.type === 'willow' ? 0.962 : 0.952,
+          life: 1.0,
+          decay: r.type === 'willow' ? (0.42 + Math.random() * 0.25) : (0.58 + Math.random() * 0.36),
+          size: r.type === 'brocade' ? 2.4 : (1.5 + Math.random() * 1.4),
+          color,
+          twinkle: r.type === 'brocade' || r.isGrand
+        });
+      }
+    }
+
+    function launchGrandFinale() {
+      const spots = [0.22, 0.36, 0.5, 0.66, 0.78];
+      spots.forEach((rx, idx) => {
+        setTimeout(() => {
+          launchRocket(
+            W * rx + (Math.random() - 0.5) * 30,
+            H * (0.21 + Math.random() * 0.14),
+            {
+              isGrand: true,
+              type: idx === 2 ? 'brocade' : (idx % 2 === 0 ? 'willow' : 'chrysanthemum'),
+              palette: idx === 2 ? FW_PALETTES[0] : undefined,
+              show2027: idx === 2
+            }
+          );
+        }, idx * 140);
+      });
+    }
+
+    // --- Render Loop ---
+    let lastTime = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      elapsed += dt;
+
+      // Auto fireworks scheduler
+      if (autoFireworks) {
+        autoTimer -= dt;
+        if (autoTimer <= 0) {
+          const burstX = W * (0.14 + Math.random() * 0.72);
+          const burstY = H * (0.18 + Math.random() * 0.22);
+          launchRocket(burstX, burstY, { show2027: Math.random() < 0.16 });
+          autoTimer = 0.75 + Math.random() * 1.05;
+        }
+      }
+
+      // 1. Night Sky Gradient
+      const skyG = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyG.addColorStop(0, '#030712');
+      skyG.addColorStop(0.55, '#09152d');
+      skyG.addColorStop(1, '#122548');
+      ctx.fillStyle = skyG;
+      ctx.fillRect(0, 0, W, horizonY);
+
+      // Dynamic firework sky flash
+      if (skyFlash.alpha > 0.002) {
+        const fg = ctx.createRadialGradient(W * 0.5, horizonY * 0.5, 10, W * 0.5, horizonY * 0.5, W * 0.7);
+        fg.addColorStop(0, `rgba(${skyFlash.r},${skyFlash.g},${skyFlash.b},${skyFlash.alpha.toFixed(3)})`);
+        fg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, 0, W, horizonY);
+        skyFlash.alpha *= Math.pow(0.08, dt);
+      }
+
+      // 2. Twinkling Stars
+      for (const s of stars) {
+        const tw = 0.45 + 0.55 * Math.sin(elapsed * s.speed + s.phase);
+        ctx.fillStyle = `rgba(255, 250, 238, ${(s.alpha * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.nx * W, s.ny * horizonY, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Draw Cached KL Skyline
+      ctx.drawImage(skylineCanvas, 0, 0, W, H);
+
+      // 4. Blinking Aviation Beacons on KLCC, KL Tower, Merdeka 118, TRX
+      for (const b of beacons) {
+        const pulse = Math.pow(0.5 + 0.5 * Math.sin(elapsed * 2.6 + b.phase), 3);
+        if (pulse < 0.15) continue;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 9 * pulse + 3);
+        g.addColorStop(0, b.color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 9 * pulse + 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Update & Draw Rising Rockets + Exploding Fireworks
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.age += dt;
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 10) r.trail.shift();
+
+        r.vy += r.gravity * dt;
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+
+        if (r.trail.length > 1) {
+          ctx.strokeStyle = r.pal[0];
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(r.trail[0].x, r.trail[0].y);
+          for (let j = 1; j < r.trail.length; j++) {
+            ctx.lineTo(r.trail[j].x, r.trail[j].y);
+          }
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (r.age >= r.fuse) {
+          explodeRocket(r);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
+        const damp = Math.pow(p.drag, dt * 60);
+        p.vx *= damp;
+        p.vy = p.vy * damp + p.gravity * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= p.decay * dt;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        const flicker = p.twinkle ? (0.55 + 0.45 * Math.sin(elapsed * 26 + i)) : 1;
+        const alpha = Math.max(0, Math.min(1, p.life * flicker));
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size * (0.45 + p.life * 0.55);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.px, p.py);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      // Celebratory "2027" sky shimmer when triggered
+      for (let i = floating2027.length - 1; i >= 0; i--) {
+        const f = floating2027[i];
+        f.life -= f.decay * dt;
+        f.y -= 10 * dt;
+        if (f.life <= 0) {
+          floating2027.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.sin(f.life * Math.PI) * 0.9;
+        ctx.font = `600 ${Math.round(Math.min(48, W * 0.06))}px 'Cormorant Garamond', Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffe79e';
+        ctx.fillText('2027', f.x, f.y);
+      }
+
+      ctx.restore();
+
+      // 6. Waterfront Reflection Strip (Titiwangsa / Klang Riverfront glow)
+      const waterH = H - horizonY;
+      if (waterH > 4) {
+        const wGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+        wGrad.addColorStop(0, '#091529');
+        wGrad.addColorStop(1, '#030711');
+        ctx.fillStyle = wGrad;
+        ctx.fillRect(0, horizonY, W, waterH);
+
+        // Mirrored skyline silhouette shimmer
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, horizonY, W, waterH);
+        ctx.clip();
+        ctx.translate(0, horizonY * 2);
+        ctx.scale(1, -0.45);
+        ctx.globalAlpha = 0.28;
+        ctx.drawImage(skylineCanvas, 0, 0, W, H);
+        ctx.restore();
+
+        // Live firework color reflections on water
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < particles.length; i += 4) {
+          const p = particles[i];
+          if (p.y < horizonY && p.life > 0.2) {
+            const ry = horizonY + (horizonY - p.y) * 0.28;
+            if (ry < H) {
+              const waveX = Math.sin(elapsed * 4 + ry * 0.15) * 4;
+              ctx.globalAlpha = p.life * 0.18;
+              ctx.fillStyle = p.color;
+              ctx.fillRect(p.x + waveX - 4, ry, 8, 2.2);
+            }
+          }
+        }
+        ctx.restore();
+
+        // Crisp waterfront edge line
+        ctx.fillStyle = 'rgba(170, 215, 255, 0.22)';
+        ctx.fillRect(0, horizonY, W, 1.2);
+      }
+
+      // 7. Optional Landmark Callout Labels
+      if (showLabels) {
+        ctx.save();
+        ctx.font = `500 ${W < 540 ? 10 : 11}px Inter, -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        for (const lm of landmarks) {
+          if (lm.x < 35 || lm.x > W - 35) continue;
+          ctx.fillStyle = 'rgba(250, 246, 236, 0.65)';
+          ctx.fillText(lm.name, lm.x, lm.y);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      horizonY = Math.round(H * (W < 540 ? 0.74 : 0.79));
+      buildSkyline();
+    }
+
+    // --- Interactions ---
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!hintHidden && hintEl) {
+        hintHidden = true;
+        hintEl.classList.add('is-hidden');
+      }
+      launchRocket(e.clientX, Math.min(e.clientY, horizonY - 60), {
+        isGrand: Math.random() < 0.28,
+        show2027: Math.random() < 0.22
+      });
+    });
+
+    document.getElementById('btn-finale').addEventListener('click', launchGrandFinale);
+
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      showLabels = !showLabels;
+      btnLabels.classList.toggle('is-active', showLabels);
+      btnLabels.setAttribute('aria-pressed', String(showLabels));
+    });
+
+    const btnAuto = document.getElementById('btn-auto');
+    btnAuto.addEventListener('click', () => {
+      autoFireworks = !autoFireworks;
+      btnAuto.setAttribute('aria-pressed', String(!autoFireworks));
+      document.getElementById('icon-pause').style.display = autoFireworks ? 'block' : 'none';
+      document.getElementById('icon-play').style.display = autoFireworks ? 'none' : 'block';
+      document.getElementById('auto-label').textContent = autoFireworks ? 'Pause' : 'Resume';
+    });
+
+    const btnSound = document.getElementById('btn-sound');
+    btnSound.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) initAudio();
+      btnSound.classList.toggle('is-active', soundEnabled);
+      btnSound.setAttribute('aria-pressed', String(soundEnabled));
+      document.getElementById('icon-snd-off').style.display = soundEnabled ? 'none' : 'block';
+      document.getElementById('icon-snd-on').style.display = soundEnabled ? 'block' : 'none';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Mute' : 'Sound';
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Launch an opening 2027 celebratory salvo right on load
+    setTimeout(launchGrandFinale, 350);
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>
